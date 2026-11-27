@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StackShelf — FCAI Year 1 Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: rgba(37, 99, 235, 0.1);
+      --primary-soft-text: #1d4ed8;
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.12);
+      --amber: #d97706;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.12);
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+      --glass: rgba(255, 255, 255, 0.88);
+    }
+
+    [data-theme="dark"] {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-alt: #1f2937;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.15);
+      --primary-soft-text: #93c5fd;
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.15);
+      --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+      --glass: rgba(17, 24, 39, 0.88);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Sticky Frosted Header */
+    .navbar {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+    }
+
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .nav-center {
+      display: flex;
+      gap: 0.4rem;
+      background: var(--surface-alt);
+      padding: 0.3rem;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+    }
+
+    .nav-link-btn {
+      padding: 0.45rem 1rem;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .nav-link-btn:hover {
+      color: var(--text);
+    }
+
+    .nav-link-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .user-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .user-pill.admin {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: transparent;
+    }
+
+    .btn-sm {
+      padding: 0.45rem 0.8rem;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .btn-sm:hover {
+      border-color: var(--primary);
+    }
+
+    .btn-sm.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-sm.primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-sm.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: transparent;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1140px;
+      width: 100%;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+      flex: 1;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background: var(--primary);
+    }
+
+    .hero-card h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .section-header h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    /* Subject Cards on Home */
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .subject-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.35rem;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .subject-card h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .subject-card p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .subject-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Official Links Grid */
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .link-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .link-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .link-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .icon-fb { background: rgba(24, 119, 242, 0.12); color: #1877f2; }
+    .icon-wa { background: rgba(37, 211, 102, 0.14); color: #16a34a; }
+    .icon-tg { background: rgba(0, 136, 204, 0.12); color: #0284c7; }
+    .icon-uni { background: var(--primary-soft); color: var(--primary); }
+
+    .link-card h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .link-card p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .link-cta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Subject Materials View */
+    .sub-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .type-pills {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 0.45rem 0.95rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--primary-soft);
+      color: var(--primary-soft-text);
+      border-color: var(--primary);
+    }
+
+    .search-box {
+      padding: 0.5rem 0.9rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      min-width: 240px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+
+    .card.done {
+      border-color: var(--success);
+    }
+
+    .card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .badges-row {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-soft-text);
+    }
+
+    .badge-important {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .check-done {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .check-done input {
+      accent-color: var(--success);
+      cursor: pointer;
+    }
+
+    .card h3 {
+      font-size: 1.03rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .card-footer {
+      display: flex;
+      gap: 0.55rem;
+      margin-top: auto;
+    }
+
+    .btn {
+      flex: 1;
+      text-align: center;
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-alt);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3.5rem 1rem;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      color: var(--muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.2rem;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 3rem;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 460px;
+      padding: 1.35rem;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal.modal-lg {
+      max-width: 880px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .form-group {
+      margin-bottom: 0.85rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.58rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .form-check {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .auth-switch {
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+      background: var(--surface-alt);
+      padding: 0.3rem;
+      border-radius: 9px;
+    }
+
+    .auth-switch button {
+      flex: 1;
+      padding: 0.45rem;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .auth-switch button.active {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .auth-msg {
+      font-size: 0.82rem;
+      color: var(--danger);
+      margin-bottom: 0.75rem;
+      min-height: 1.1rem;
+    }
+
+    .hint-box {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--surface-alt);
+      padding: 0.65rem 0.75rem;
+      border-radius: 8px;
+      margin-bottom: 0.9rem;
+    }
+
+    .preview-frame {
+      width: 100%;
+      height: 66vh;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation: Home & Links Only + Auth -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-row">
+        <div class="brand" id="brandHomeBtn">
+          <div class="brand-logo">S</div>
+          <div>
+            <h1>StackShelf</h1>
+            <span>Faculty of Computers &amp; AI — Year 1</span>
+          </div>
+        </div>
+
+        <div class="nav-center">
+          <button type="button" class="nav-link-btn active" data-nav="home">Home</button>
+          <button type="button" class="nav-link-btn" data-nav="links">Links</button>
+        </div>
+
+        <div class="nav-right" id="authBar">
+          <button type="button" class="btn-sm" id="themeToggleBtn">Dark Mode</button>
+          <span class="user-pill hidden" id="userBadge"></span>
+          <button type="button" class="btn-sm primary hidden" id="openAddLectureBtn">+ Add Lecture</button>
+          <button type="button" class="btn-sm primary" id="openAuthBtn">Sign In</button>
+          <button type="button" class="btn-sm danger hidden" id="logoutBtn">Logout</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- 1. HOME VIEW (Subjects inside Home) -->
+    <section id="homeView">
+      <div class="hero-card">
+        <h2>Year 1 Courses</h2>
+        <p>Select a subject below to view lectures, sections, and summaries.</p>
+      </div>
+
+      <div class="section-header">
+        <h3>Subjects</h3>
+      </div>
+
+      <div class="subjects-grid" id="subjectsGrid"></div>
+    </section>
+
+    <!-- 2. SUBJECT FILES VIEW -->
+    <section id="subjectFilesView" class="hidden">
+      <div class="section-header">
+        <h3 id="currentSubjectTitle">Subject</h3>
+        <button type="button" class="btn-sm" id="backToHomeBtn">&larr; Back to Home</button>
+      </div>
+
+      <div class="sub-controls">
+        <div class="type-pills" id="typeFilters">
+          <button type="button" class="pill active" data-type="Lecture">Lectures (PDF)</button>
+          <button type="button" class="pill" data-type="Section">Sections</button>
+         
+        </div>
+
+        <input type="text" id="searchInput" class="search-box" placeholder="Search files...">
+      </div>
+
+      <div class="grid" id="materialsGrid"></div>
+    </section>
+
+    <!-- 3. LINKS VIEW -->
+    <section id="linksView" class="hidden">
+      <div class="section-header">
+        <h3>Official Links &amp; Communities</h3>
+      </div>
+      <div class="links-grid" id="officialLinksGrid"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    Faculty of Computers &amp; Artificial Intelligence — Year 1
+  </footer>
+
+  <!-- Auth Modal (Sign In / Create Student Account) -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="authModalTitle">Student &amp; Admin Account</h3>
+        <button type="button" class="close-btn" id="closeAuthModalBtn">&times;</button>
+      </div>
+
+      <div class="auth-switch">
+        <button type="button" class="active" id="tabLogin">Sign In</button>
+        <button type="button" id="tabRegister">Create Student Account</button>
+      </div>
+
+      <div class="hint-box">
+        Admin demo login: <strong>admin@fcai.edu</strong> / <strong>admin123</strong> (you can change it in code).
+      </div>
+
+      <form id="authForm">
+        <div class="form-group hidden" id="nameGroup">
+          <label for="authName">Full Name *</label>
+          <input type="text" id="authName" class="form-control" placeholder="Your name">
+        </div>
+
+        <div class="form-group">
+          <label for="authEmail">Email *</label>
+          <input type="email" id="authEmail" class="form-control" placeholder="student@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="authPassword">Password *</label>
+          <input type="password" id="authPassword" class="form-control" placeholder="Password" required>
+        </div>
+
+        <div class="auth-msg" id="authMsg"></div>
+
+        <button type="submit" class="btn btn-primary" id="authSubmitBtn">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Lecture Modal (Admins Only) -->
+  <div class="modal-backdrop" id="addLectureModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add Lecture / Material</h3>
+        <button type="button" class="close-btn" id="closeAddLectureBtn">&times;</button>
+      </div>
+
+      <form id="addLectureForm">
+        <div class="form-group">
+          <label for="matTitle">Title *</label>
+          <input type="text" id="matTitle" class="form-control" placeholder="e.g., Lecture 2: Sets" required>
+        </div>
+
+        <div class="form-group">
+          <label for="matSubject">Subject *</label>
+          <select id="matSubject" class="form-control">
+            <option value="Discrete Math">Discrete Math</option>
+            <option value="Structured Programming">Structured Programming</option>
+            <option value="Fundamentals">Fundamentals</option>
+            <option value="Physics">Physics</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="matType">Category *</label>
+          <select id="matType" class="form-control">
+            <option value="Lecture">Lecture (PDF)</option>
+            <option value="Section">Section</option>
+            <option value="Summary">Summary &amp; Exams</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="matUrl">PDF / Drive Link *</label>
+          <input type="url" id="matUrl" class="form-control" placeholder="https://..." required>
+        </div>
+
+        <div class="form-group">
+          <label for="matDesc">Description</label>
+          <textarea id="matDesc" rows="2" class="form-control" placeholder="Short description..."></textarea>
+        </div>
+
+        <label class="form-check">
+          <input type="checkbox" id="matImportant">
+          Mark as مهم
+        </label>
+
+        <div class="card-footer">
+          <button type="button" class="btn btn-outline" id="cancelAddLectureBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Preview Modal -->
+  <div class="modal-backdrop" id="previewModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="previewTitle">Preview</h3>
+        <button type="button" class="close-btn" id="closePreviewModalBtn">&times;</button>
+      </div>
+      <iframe id="previewFrame" class="preview-frame" src=""></iframe>
+      <div class="card-footer">
+        <a id="externalLinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open / Download PDF</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. اللينكات الرسمية وجروبات الواتساب
+    // =========================================================
+    const officialLinks = [
+      {
+        platform: "fb",
+        title: "Faculty Official Facebook Page",
+        description: "Official announcements, schedules, and exam timetables.",
+        url: "https://www.facebook.com/share/1DchJCKguj/"
+      },
+      {
+        platform: "wa",
+        title: "Year 1 Main WhatsApp Community",
+        description: "Batch announcements, discussions, and section groups.",
+        url: "https://chat.whatsapp.com/Ls1lIDdeEkTJHAGR0EBV3x?s=sh&p=a&mlu=4&ilr=4"
+      },
+      {
+        platform: "tg",
+        title: "Lectures & PDFs Telegram Channel",
+        description: "Instant notifications whenever new slides are uploaded.",
+        url: "https://t.me/+xZvHRzrQZIU4MDZk"
+      },
+      {
+        platform: "uni",
+        title: "University Student Portal",
+        description: "Access university portal, registration, and grades.",
+        url: "https://www.azhar.edu.eg"
+      }
+    ];
+
+    // =========================================================
+    // 2. المواد والملفات الافتراضية
+    // =========================================================
+    const SUBJECTS = [
+      { name: "Discrete Math"},
+      { name: "Structured Programming"},
+      { name: "Fundamentals"},
+      { name: "Physics"},
+      { name: "English", desc: "Islamic and Grammer"},
+      { name: "Social Skills"},
+      { name: "فقه اسلامي"}
+    ];
+
+
+    const defaultMaterials = [
+      {
+        id: 1,
+        title: "L1 : Sets and Functions",
+        subject: "Discrete Math",
+        type: "Lecture",
+        important: false,
+        description: "Logical connectives, equivalence, and truth table construction.",
+        fileUrl: "L1.pdf"
+      },
+
+      {
+        id: 2,
+        title: "L2 : Logic",
+        subject: "Discrete Math",
+        type: "Lecture",
+        important: false,
+        description: "Logical connectives, equivalence, and truth table construction.",
+        fileUrl: "L2.pdf"
+      },
+{
+        id: 3,
+        title: "L3 : Basic Number Theory",
+        subject: "Discrete Math",
+        type: "Lecture",
+        important: false,
+        description: "Logical connectives, equivalence, and truth table construction.",
+        fileUrl: "L3.pdf"
+      },
+      
+      {
+        id: 4,
+        title: "Lecture 1: Introduction to C++ & Data Types",
+        subject: "Structured Programming",
+        type: "Lecture",
+        important: false,
+        description: "Program structure, variables, input/output, and basic operators.",
+        fileUrl: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+      },
+      {
+        id: 5,
+        title: "Lecture 1: Number Systems & Binary Arithmetic",
+        subject: "Fundamentals",
+        type: "Lecture",
+        important: false,
+        description: "Converting between binary, octal, decimal, and hexadecimal.",
+        fileUrl: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+      },
+      {
+        id: 6,
+        title: "Lecture 1: Electrostatics & Coulomb's Law",
+        subject: "Physics",
+        type: "Lecture",
+        important: false,
+        description: "Electric charge, Coulomb's law, and electric field fundamentals.",
+        fileUrl: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+      }
+    ];
+
+    // =========================================================
+    // 3. حسابات الأدمن والطلاب (يمكن تعديل حسابات الأدمن من هنا)
+    // =========================================================
+    const ADMIN_ACCOUNTS = [
+      { name: "Admin (You)", email: "admin@fcai.edu", password: "admin123", role: "admin" },
+      { name: "Co-Admin", email: "coadmin@fcai.edu", password: "admin123", role: "admin" }
+    ];
+
+    const USERS_KEY = "stackshelf_users_v1";
+    const SESSION_KEY = "stackshelf_session_v1";
+    const MATERIALS_KEY = "stackshelf_materials_v4";
+    const DONE_KEY = "stackshelf_completed_ids";
+    const THEME_KEY = "stackshelf_theme";
+
+    function loadUsers() {
+      const saved = JSON.parse(localStorage.getItem(USERS_KEY) || "null");
+      if (saved && Array.isArray(saved)) return saved;
+      localStorage.setItem(USERS_KEY, JSON.stringify(ADMIN_ACCOUNTS));
+      return [...ADMIN_ACCOUNTS];
+    }
+
+    let users = loadUsers();
+    let currentUser = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+    let materials = JSON.parse(localStorage.getItem(MATERIALS_KEY) || "null") || defaultMaterials;
+    let completedIds = new Set(JSON.parse(localStorage.getItem(DONE_KEY) || "[]"));
+
+    // Theme
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    function applyTheme(theme) {
+      if (theme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+        themeToggleBtn.textContent = "Light Mode";
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+        themeToggleBtn.textContent = "Dark Mode";
+      }
+      localStorage.setItem(THEME_KEY, theme);
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "light");
+    themeToggleBtn.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      applyTheme(isDark ? "light" : "dark");
+    });
+
+    // Auth UI State
+    const userBadge = document.getElementById("userBadge");
+    const openAddLectureBtn = document.getElementById("openAddLectureBtn");
+    const openAuthBtn = document.getElementById("openAuthBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    function updateAuthUI() {
+      if (currentUser) {
+        userBadge.textContent = `${currentUser.name} (${currentUser.role.toUpperCase()})`;
+        userBadge.classList.toggle("admin", currentUser.role === "admin");
+        userBadge.classList.remove("hidden");
+        openAddLectureBtn.classList.toggle("hidden", currentUser.role !== "admin");
+        openAuthBtn.classList.add("hidden");
+        logoutBtn.classList.remove("hidden");
+      } else {
+        userBadge.classList.add("hidden");
+        openAddLectureBtn.classList.add("hidden");
+        openAuthBtn.classList.remove("hidden");
+        logoutBtn.classList.add("hidden");
+      }
+    }
+
+    logoutBtn.addEventListener("click", () => {
+      currentUser = null;
+      localStorage.removeItem(SESSION_KEY);
+      updateAuthUI();
+    });
+
+    // Auth Modal
+    const authModal = document.getElementById("authModal");
+    const authForm = document.getElementById("authForm");
+    const authMsg = document.getElementById("authMsg");
+    const nameGroup = document.getElementById("nameGroup");
+    const tabLogin = document.getElementById("tabLogin");
+    const tabRegister = document.getElementById("tabRegister");
+    const authSubmitBtn = document.getElementById("authSubmitBtn");
+    let authMode = "login";
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      authMsg.textContent = "";
+      const isReg = mode === "register";
+      tabLogin.classList.toggle("active", !isReg);
+      tabRegister.classList.toggle("active", isReg);
+      nameGroup.classList.toggle("hidden", !isReg);
+      authSubmitBtn.textContent = isReg ? "Create Account" : "Sign In";
+    }
+
+    openAuthBtn.addEventListener("click", () => {
+      setAuthMode("login");
+      authModal.classList.add("open");
+    });
+
+    document.getElementById("closeAuthModalBtn").addEventListener("click", () => {
+      authModal.classList.remove("open");
+      authForm.reset();
+    });
+
+    tabLogin.addEventListener("click", () => setAuthMode("login"));
+    tabRegister.addEventListener("click", () => setAuthMode("register"));
+
+    authForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("authName").value.trim();
+      const email = document.getElementById("authEmail").value.trim().toLowerCase();
+      const password = document.getElementById("authPassword").value;
+
+      if (authMode === "register") {
+        if (!name) {
+          authMsg.textContent = "Please enter your name.";
+          return;
+        }
+        if (users.some(u => u.email === email)) {
+          authMsg.textContent = "This email is already registered.";
+          return;
+        }
+        const newUser = { name, email, password, role: "student" };
+        users.push(newUser);
+        localStorage.setItem(USERS_KEY, JSON.stringify(users));
+        currentUser = { name, email, role: "student" };
+        localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
+        updateAuthUI();
+        authModal.classList.remove("open");
+        authForm.reset();
+      } else {
+        const found = users.find(u => u.email === email && u.password === password);
+        if (!found) {
+          authMsg.textContent = "Invalid email or password.";
+          return;
+        }
+        currentUser = { name: found.name, email: found.email, role: found.role };
+        localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
+        updateAuthUI();
+        authModal.classList.remove("open");
+        authForm.reset();
+      }
+    });
+
+    // Views Navigation (Home | Links | Subject Files)
+    const homeView = document.getElementById("homeView");
+    const subjectFilesView = document.getElementById("subjectFilesView");
+    const linksView = document.getElementById("linksView");
+
+    let activeNav = "home";
+    let activeSubject = null;
+    let activeType = "Lecture";
+    let searchQuery = "";
+
+    function setTopNav(nav) {
+      activeNav = nav;
+      activeSubject = null;
+      document.querySelectorAll(".nav-link-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.nav === nav);
+      });
+      homeView.classList.toggle("hidden", nav !== "home");
+      linksView.classList.toggle("hidden", nav !== "links");
+      subjectFilesView.classList.add("hidden");
+
+      if (nav === "home") renderSubjects();
+      if (nav === "links") renderLinks();
+    }
+
+    document.querySelectorAll(".nav-link-btn").forEach(btn => {
+      btn.addEventListener("click", () => setTopNav(btn.dataset.nav));
+    });
+
+    document.getElementById("brandHomeBtn").addEventListener("click", () => setTopNav("home"));
+    document.getElementById("backToHomeBtn").addEventListener("click", () => setTopNav("home"));
+
+    window.openSubject = function(subjectName) {
+      activeSubject = subjectName;
+      activeNav = null;
+      document.querySelectorAll(".nav-link-btn").forEach(btn => btn.classList.remove("active"));
+      document.getElementById("currentSubjectTitle").textContent = subjectName;
+      homeView.classList.add("hidden");
+      linksView.classList.add("hidden");
+      subjectFilesView.classList.remove("hidden");
+      renderMaterials();
+    };
+
+    function renderSubjects() {
+      const subjectsGrid = document.getElementById("subjectsGrid");
+      subjectsGrid.innerHTML = SUBJECTS.map(subj => {
+        const count = materials.filter(m => m.subject === subj.name).length;
+        return `
+          <button type="button" class="subject-card" onclick="openSubject('${subj.name}')">
+            <div>
+              <h4>${subj.name}</h4>
+              <p>${subj.desc}</p>
+            </div>
+            <div class="subject-meta">
+              <span>${count} ${count === 1 ? "file" : "files"}</span>
+              <span>Open &rarr;</span>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    const iconsSvg = {
+      fb: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>`,
+      wa: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.16.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>`,
+      tg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.37-.49 1.02-.74 3.98-1.73 6.64-2.87 7.97-3.43 3.79-1.58 4.58-1.85 5.09-1.86.11 0 .37.03.54.17.14.12.18.28.2.45-.01.06-.01.24-.02.38z"/></svg>`,
+      uni: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>`
+    };
+
+    function renderLinks() {
+      const linksGrid = document.getElementById("officialLinksGrid");
+      linksGrid.innerHTML = officialLinks.map(link => {
+        const type = link.platform || "uni";
+        return `
+          <a href="${link.url}" target="_blank" rel="noopener noreferrer" class="link-card">
+            <div>
+              <div class="link-icon icon-${type}">${iconsSvg[type] || iconsSvg.uni}</div>
+              <h4>${link.title}</h4>
+              <p>${link.description || ""}</p>
+            </div>
+            <span class="link-cta">Open Link &rarr;</span>
+          </a>
+        `;
+      }).join("");
+    }
+
+    const typeLabels = {
+      Lecture: "Lecture PDF",
+      Section: "Section",
+      Summary: "Summary & Exams"
+    };
+
+    window.toggleDone = function(id) {
+      if (completedIds.has(id)) completedIds.delete(id);
+      else completedIds.add(id);
+      localStorage.setItem(DONE_KEY, JSON.stringify([...completedIds]));
+      renderMaterials();
+    };
+
+    function renderMaterials() {
+      const grid = document.getElementById("materialsGrid");
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = materials.filter(item =>
+        item.subject === activeSubject &&
+        item.type === activeType &&
+        (!q || item.title.toLowerCase().includes(q) || item.description.toLowerCase().includes(q))
+      );
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">No ${typeLabels[activeType]} files for <strong>${activeSubject}</strong> yet.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const isDone = completedIds.has(item.id);
+        return `
+          <div class="card ${isDone ? "done" : ""}">
+            <div>
+              <div class="card-top-row">
+                <div class="badges-row">
+                  <span class="badge">${typeLabels[item.type]}</span>
+                  ${item.important ? `<span class="badge badge-important">مهم</span>` : ""}
+                </div>
+                <label class="check-done">
+                  <input type="checkbox" ${isDone ? "checked" : ""} onchange="toggleDone(${item.id})">
+                  ${isDone ? "Studied" : "اضغط عند الانتهاء"}
+                </label>
+              </div>
+              <h3>${item.title}</h3>
+              <p>${item.description || "No description provided."}</p>
+            </div>
+            <div class="card-footer">
+              <button type="button" class="btn btn-outline" onclick="openPreview(${item.id})">Preview</button>
+              <a href="${item.fileUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Download PDF</a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll(".pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        activeType = pill.dataset.type;
+        renderMaterials();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderMaterials();
+    });
+
+    // Add Lecture Modal (Admin Only)
+    const addLectureModal = document.getElementById("addLectureModal");
+    const addLectureForm = document.getElementById("addLectureForm");
+
+    openAddLectureBtn.addEventListener("click", () => {
+      if (!currentUser || currentUser.role !== "admin") return;
+      if (activeSubject) document.getElementById("matSubject").value = activeSubject;
+      document.getElementById("matType").value = activeType;
+      addLectureModal.classList.add("open");
+    });
+
+    function closeAddLectureModal() {
+      addLectureModal.classList.remove("open");
+      addLectureForm.reset();
+    }
+
+    document.getElementById("closeAddLectureBtn").addEventListener("click", closeAddLectureModal);
+    document.getElementById("cancelAddLectureBtn").addEventListener("click", closeAddLectureModal);
+
+    addLectureForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!currentUser || currentUser.role !== "admin") return;
+
+      const newMat = {
+        id: Date.now(),
+        title: document.getElementById("matTitle").value.trim(),
+        subject: document.getElementById("matSubject").value,
+        type: document.getElementById("matType").value,
+        fileUrl: document.getElementById("matUrl").value.trim(),
+        description: document.getElementById("matDesc").value.trim(),
+        important: document.getElementById("matImportant").checked
+      };
+
+      materials.unshift(newMat);
+      localStorage.setItem(MATERIALS_KEY, JSON.stringify(materials));
+      closeAddLectureModal();
+
+      activeType = newMat.type;
+      document.querySelectorAll(".pill").forEach(p => p.classList.toggle("active", p.dataset.type === activeType));
+      openSubject(newMat.subject);
+    });
+
+    // Preview Modal
+    const previewModal = document.getElementById("previewModal");
+    const previewFrame = document.getElementById("previewFrame");
+
+    function toEmbeddableUrl(url) {
+      const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+      return driveMatch ? `https://drive.google.com/file/d/${driveMatch[1]}/preview` : url;
+    }
+
+    window.openPreview = function(id) {
+      const item = materials.find(m => m.id === id);
+      if (!item) return;
+      document.getElementById("previewTitle").textContent = item.title;
+      previewFrame.src = toEmbeddableUrl(item.fileUrl);
+      document.getElementById("externalLinkBtn").href = item.fileUrl;
+      previewModal.classList.add("open");
+    };
+
+    document.getElementById("closePreviewModalBtn").addEventListener("click", () => {
+      previewModal.classList.remove("open");
+      previewFrame.src = "";
+    });
+
+    // Init
+    updateAuthUI();
+    renderSubjects();
+  </script>
+</body>
+</html>
