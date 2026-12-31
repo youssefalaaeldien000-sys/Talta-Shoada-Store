@@ -6,6 +6,363 @@
     <title>Talta Shohada Store</title>
     <!-- ربط ملف التصميم CSS -->
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* شريط علوي ثابت واضح */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        nav a.active-nav {
+            color: #ff7a8d;
+            border-bottom: 2px solid #c21e37;
+            padding-bottom: 4px;
+        }
+
+        /* عزل السلة العائمة بعيداً عن الهيدر */
+        #open-cart.floating-cart {
+            position: fixed !important;
+            top: auto !important;
+            right: auto !important;
+            bottom: 22px !important;
+            left: 22px !important;
+            z-index: 2147483647 !important;
+            margin: 0 !important;
+            transform: none !important;
+        }
+
+        /* شاشة ترحيب Welcome في Home */
+        .welcome-banner {
+            max-width: 960px;
+            margin: 24px auto 14px auto;
+            padding: 30px 24px;
+            border-radius: 20px;
+            text-align: center;
+            background: radial-gradient(circle at top, rgba(166, 25, 46, 0.35), rgba(20, 20, 20, 0.96) 68%);
+            border: 1px solid rgba(255, 110, 130, 0.28);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+        }
+
+        .welcome-tag {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(166, 25, 46, 0.25);
+            border: 1px solid rgba(255, 110, 130, 0.4);
+            color: #ff9aa8;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .welcome-banner h1 {
+            margin: 0 0 8px 0;
+            font-size: clamp(2rem, 5vw, 2.85rem);
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-banner p {
+            margin: 0 auto;
+            max-width: 620px;
+            color: #d6d6d6;
+            font-size: 0.98rem;
+            line-height: 1.7;
+        }
+
+        /* حاوية رأسية: Buy Now وتحته New Collection */
+        .hero-actions-stack {
+            max-width: 960px;
+            margin: 18px auto 24px auto;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .hero-actions-stack .shop-btn-container {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-actions-stack .btn-shop {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 13px 38px;
+            min-width: 210px;
+            border: 1px solid rgba(255, 120, 140, 0.4);
+            border-radius: 999px;
+            background: linear-gradient(135deg, #c21e37 0%, #7d0f20 100%);
+            color: #ffffff;
+            font-size: 1.02rem;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(166, 25, 46, 0.38);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+
+        .hero-actions-stack .btn-shop::after {
+            content: "←";
+            font-size: 1rem;
+            transition: transform 0.2s ease;
+        }
+
+        .hero-actions-stack .btn-shop:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+            box-shadow: 0 12px 28px rgba(166, 25, 46, 0.52);
+        }
+
+        .hero-actions-stack .btn-shop:active {
+            transform: translateY(0) scale(0.97);
+        }
+
+        /* بانر New Collection الشيك */
+        .new-collection-spotlight {
+            width: 100%;
+            max-width: 960px;
+            margin: 18px auto 0 auto;
+        }
+
+        .spotlight-card {
+            position: relative;
+            overflow: hidden;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 22px 26px;
+            border-radius: 18px;
+            background:
+                radial-gradient(circle at 92% 15%, rgba(194, 30, 55, 0.28), transparent 45%),
+                linear-gradient(135deg, #171717 0%, #241016 55%, #141414 100%);
+            border: 1px solid rgba(255, 115, 135, 0.32);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .spotlight-card::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 0 auto;
+            width: 5px;
+            background: linear-gradient(180deg, #ff5e75 0%, #a6192e 100%);
+        }
+
+        .spotlight-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255, 135, 155, 0.65);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.62), 0 0 24px rgba(166, 25, 46, 0.35);
+        }
+
+        .spotlight-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .spotlight-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #c21e37, #841022);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+
+        .spotlight-tag {
+            color: #ff9aa8;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+        }
+
+        .spotlight-content {
+            text-align: right;
+        }
+
+        .spotlight-content h2 {
+            margin: 0 0 4px 0;
+            font-size: 1.65rem;
+            color: #ffffff;
+        }
+
+        .spotlight-content p {
+            margin: 0;
+            color: #d6d6d6;
+            font-size: 0.94rem;
+        }
+
+        .spotlight-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            padding: 11px 20px;
+            border-radius: 999px;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .spotlight-card:hover .spotlight-action {
+            background: #a6192e;
+            border-color: transparent;
+            transform: translateX(-3px);
+        }
+
+        /* هيدر الأقسام + زرار Back */
+        .page-panel {
+            max-width: 1120px;
+            margin: 24px auto;
+            padding: 0 20px 80px 20px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 18px;
+            margin-bottom: 22px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(24, 24, 24, 0.92), rgba(42, 14, 20, 0.92));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+
+        .section-header h2 {
+            margin: 0;
+            font-size: 1.35rem;
+            letter-spacing: 0.4px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 110, 130, 0.35);
+            background: linear-gradient(135deg, #a6192e 0%, #6f0d1c 100%);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(166, 25, 46, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+
+        .back-btn::before {
+            content: "→";
+            font-size: 1rem;
+            line-height: 1;
+            transition: transform 0.2s ease;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+
+        /* زرار Back عائم يفضل ينزل معاك في أقسام المنتجات فقط */
+       #floating-back-btn {
+    position: fixed !important;
+    top: auto !important;
+    left: auto !important;
+    bottom: 22px !important;
+    right: 22px !important;
+    z-index: 2147483646 !important;
+    margin: 0 !important;
+    transform: none !important;
+    display: none;
+}
+
+
+        /* كروت Offers و Contact Us */
+        .info-box {
+            padding: 36px 24px;
+            border-radius: 18px;
+            text-align: center;
+            background: #171717;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .contact-card {
+            background: #201418;
+            border: 1px solid rgba(255, 110, 130, 0.28);
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .contact-card a {
+            color: #ff9aa8;
+            font-weight: 800;
+            font-size: 1.1rem;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 700px) {
+            .spotlight-card {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px;
+            }
+
+            .hero-actions-stack .btn-shop {
+                width: 100%;
+                max-width: 320px;
+            }
+
+            #open-cart.floating-cart {
+                bottom: 16px !important;
+                left: 16px !important;
+            }
+
+            #floating-back-btn {
+                bottom: 16px !important;
+                right: 16px !important;
+            }
+
+
+            #floating-back-btn {
+    position: fixed !important;
+    bottom: 22px !important;
+    right: 22px !important;
+    left: auto !important;
+    top: auto !important;
+    z-index: 2147483646 !important;
+    margin: 0 !important;
+    transform: none !important;
+    display: none;
+}
+
+        }
+    </style>
 </head>
 <body>
 
@@ -13,55 +370,132 @@
     <header>
         <nav>
             <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#products">Products</a></li>
-                <li><a href="#offers">Offers</a></li>
-                <li><a href="#contact">Contact Us</a></li>
+                <li><a href="#home" id="nav-home" class="active-nav" onclick="showPage('home', event)">Home</a></li>
+                <li><a href="#products" id="nav-products" onclick="showPage('products', event)">Products</a></li>
+                <li><a href="#offers" id="nav-offers" onclick="showPage('offers', event)">Offers</a></li>
+               
             </ul>
         </nav>
-        <div id="open-cart" class="floating-cart">
-            🛒 <span id="cart-count">0</span>
-        </div>
     </header>
 
-    <!-- الواجهة الترحيبية (Hero Section) -->
-    <section id="home" class="hero">
-    </section>
-
-    <!-- زرار اشتري الآن تحت البانر -->
-    <div class="shop-btn-container">
-        <a href="#products" class="btn-shop">Buy Now</a>
+    <!-- السلة العائمة خارج header عشان متتعلقش فوق -->
+    <div id="open-cart" class="floating-cart">
+        🛒 <span id="cart-count">0</span>
     </div>
 
-    <!-- قسم المربعات الرئيسية اللي بتظهر في الأول -->
-    <section id="categories-home" class="products">
-        <h2>ITEMS</h2>
-        <div class="category-boxes-grid">
+    <!-- زرار Back عائم ينزل معاك في أقسام المنتجات -->
+    <button id="floating-back-btn" type="button" class="back-btn" onclick="handleFloatingBack()">Back</button>
+
+    <!-- 1. صفحة Home: Welcome + Buy Now + New Collection -->
+    <main id="page-home">
+        <section class="hero"></section>
+
+        <section class="welcome-banner">
+            <span class="welcome-tag">Talta Shohada Store</span>
+            <h1>Welcome to Talta Shohada Store🦅❤️</h1>
+            <p>أهلاً بيك في تالتة شهداء ستور دوس Buy Now عشان تقدر تشتري منتجاتنا</p>
+        </section>
+
+        <div class="hero-actions-stack">
+            <div class="shop-btn-container">
+                <button type="button" class="btn-shop" onclick="openProductsView(event)">Buy Now</button>
+            </div>
+
+            <section class="new-collection-spotlight">
+                <div class="spotlight-card" onclick="openNewCollectionView(event)">
+                    <div class="spotlight-content">
+                        <div class="spotlight-meta">
+                
+                            
+                        </div>
+                        <h2>New Collection🔥🔥</h2>
+                        <p>إصدارات جديدة لسة نازلة من الكابات بكميات محدودة</p>
+                    </div>
+                    <div class="spotlight-action">استكشف الآن ←</div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 2. صفحة Products: ITEMS + خانة New Collection تاني -->
+    <section id="page-products" class="page-panel" style="display: none;">
+        <div class="section-header">
+            <h2>Products — ITEMS</h2>
+            <button class="back-btn" onclick="showPage('home')">Back</button>
+        </div>
+
+        <div id="categories-home" class="products" style="padding-top: 0;">
+            <div class="category-boxes-grid">
+                <div class="category-box" onclick="showProductSection('caps-section')">
+                    <img src="Background caps.jpeg" alt="الكابات">
+                    <div class="category-overlay">
+                        <h3>Caps</h3>
+                    </div>
+              
+
+            <!-- خانة New Collection تظهر تاني جوه Products مع ITEMS -->
+            <div class="new-collection-spotlight">
+                <div class="spotlight-card" onclick="showProductSection('new-collection-section')">
+                    <div class="spotlight-content">
+                        <div class="spotlight-meta">
+                            <span class="spotlight-badge">وصل حديثاً</span>
+                            <span class="spotlight-tag">NEW COLLECTION</span>
+                        </div>
+                        <h2>New Collection</h2>
+                        <p>الكابات الجديدة</p>
+                    </div>
+                    <div class="spotlight-action">فتح الكولكشن ←</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم نيو كولكشن -->
+    <section id="new-collection-section" class="product-section page-panel" style="display: none;">
+        <div class="section-header">
+            <h2>New Collection</h2>
+            <button class="back-btn" onclick="showPage('products')">Back</button>
+        </div>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="4 padg.jpg" alt="منتج جديد 1">
+                <h3>كاب باربع بادجات</h3>
+                <p class="price">300 $</p>
+                <button class="add-to-cart">Add to cart</button>
+            </div>
+              <div class="product-card">
+                <img src="padg1.jpg" alt="منتج جديد 1">
+                <h3>كاب بادج "NEVER FORGET 74"</h3>
+                <p class="price">220 $</p>
+                <button class="add-to-cart">Add to cart</button>
+            </div>
+              <div class="product-card">
+                <img src="padg2.jpg" alt="منتج جديد 1">
+                <h3>كاب بادج "AFRICA"</h3>
+                <p class="price">220 $</p>
+                <button class="add-to-cart">Add to cart</button>
+            </div>
+              <div class="product-card">
+                <img src="padg3.jpg" alt="منتج جديد 1">
+                <h3>كاب بادج "الاهلي المونديالي"</h3>
+                <p class="price">220 $</p>
+                <button class="add-to-cart">Add to cart</button>
+            </div>
+              <div class="product-card">
+                <img src="padg4.jpg" alt="منتج جديد 1">
+                <h3>كاب بادج "WE ARE EGYPT"</h3>
+                <p class="price">220 $</p>
+                <button class="add-to-cart">Add to cart</button>
+            </div>
             
-            <!-- مربع الكابات -->
-            <div class="category-box" onclick="showSection('caps-section')">
-                <img src="Background caps.jpeg" alt="الكابات">
-                <div class="category-overlay">
-                    <h3>Caps</h3>
-                </div>
-            </div>
-
-            <!-- مربع البراويز -->
-            <div class="category-box" onclick="showSection('frames-section')">
-                <img src="Background framed.jpeg" alt="البراويز">
-                <div class="category-overlay">
-                    <h3>Frames</h3>
-                </div>
-            </div>
-
         </div>
     </section>
 
     <!-- 1. قسم الكابات -->
-    <section id="caps-section" class="product-section" style="display: none;">
+    <section id="caps-section" class="product-section page-panel" style="display: none;">
         <div class="section-header">
             <h2>Available caps</h2>
-            <button class="back-btn" onclick="showMainCategories()">Back</button>
+            <button class="back-btn" onclick="showPage('products')">Back</button>
         </div>
         <div class="product-grid">
            <div class="product-card">
@@ -133,726 +567,89 @@
                 <p class="price">185 $</p>
                 <button class="add-to-cart">Add to cart</button>
             </div>
+
+
+
+     <div class="product-card">
+                <img src="4 padg.jpg" alt="منتج جديد 1">
+                <h3>كاب باربع بادجات</h3>
+                <p class="price">300 $</p>
+                <button class="add-to-cart">Add to cart</button>
+            </div>
+              <div class="product-card">
+                <img src="padg1.jpg" alt="منتج جديد 1">
+                <h3>كاب بادج "NEVER FORGET 74"</h3>
+                <p class="price">220 $</p>
+                <button class="add-to-cart">Add to cart</button>
+            </div>
+              <div class="product-card">
+                <img src="padg2.jpg" alt="منتج جديد 1">
+                <h3>كاب بادج "AFRICA"</h3>
+                <p class="price">220 $</p>
+                <button class="add-to-cart">Add to cart</button>
+            </div>
+              <div class="product-card">
+                <img src="padg3.jpg" alt="منتج جديد 1">
+                <h3>كاب بادج "الاهلي المونديالي"</h3>
+                <p class="price">220 $</p>
+                <button class="add-to-cart">Add to cart</button>
+            </div>
+              <div class="product-card">
+                <img src="padg4.jpg" alt="منتج جديد 1">
+                <h3>كاب بادج "WE ARE EGYPT"</h3>
+                <p class="price">220 $</p>
+                <button class="add-to-cart">Add to cart</button>
+            </div>
+
        </div>      
     </section>
 
-    <!-- 2. قسم البراويز -->
-    <section id="frames-section" class="product-section" style="display: none;">
+ 
+
+    <!-- 3. صفحة Offers (فاضية حالياً) -->
+    <section id="page-offers" class="page-panel" style="display: none;">
         <div class="section-header">
-            <h2>Available frames</h2>
-            <button class="back-btn" onclick="showMainCategories()">Back</button>
+            <h2>Offers</h2>
+            <button class="back-btn" onclick="showPage('home')">Back</button>
         </div>
-        <div class="product-grid">
-
-   <div class="product-card">
-    <img src="frame25.jpeg" alt="برواز تالتة شهداء">
-    <h3>من تنفيذك</h3>
-    
-    <!-- خيارات المقاسات بالأسعار المحددة -->
-    <div class="sizes-container" style="margin: 12px 0; text-align: center;">
-        <p style="color: #ff4d4d; font-weight: bold; margin-bottom: 8px; font-size: 14px;">اختر المقاس:</p>
-        
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="20x30" checked style="margin-left: 5px;"> 
-                مقاس 20×30
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">230 ج.م</span>
-        </div>
-
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="30x40" style="margin-left: 5px;"> 
-                مقاس 30×40
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">250 ج.م</span>
-        </div>
-    </div>
-
-    <button class="add-to-cart">Add to cart</button>
-</div>
-
-          
-              <div class="product-card">
-    <img src="frame1.jpeg" alt="برواز تالتة شهداء">
-    <h3>Aboutrika</h3>
-    
-    <!-- خيارات المقاسات بالأسعار المحددة -->
-    <div class="sizes-container" style="margin: 12px 0; text-align: center;">
-        <p style="color: #ff4d4d; font-weight: bold; margin-bottom: 8px; font-size: 14px;">اختر المقاس:</p>
-        
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="20x30" checked style="margin-left: 5px;"> 
-                مقاس 20×30
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">230 ج.م</span>
-        </div>
-
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="30x40" style="margin-left: 5px;"> 
-                مقاس 30×40
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">250 ج.م</span>
-        </div>
-    </div>
-
-    <button class="add-to-cart">Add to cart</button>
-</div>
- 
- <div class="product-card">
-    <img src="frame2.jpeg" alt="برواز تالتة شهداء">
-    <h3>Africa</h3>
-    
-    <!-- خيارات المقاسات بالأسعار المحددة -->
-    <div class="sizes-container" style="margin: 12px 0; text-align: center;">
-        <p style="color: #ff4d4d; font-weight: bold; margin-bottom: 8px; font-size: 14px;">اختر المقاس:</p>
-        
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="20x30" checked style="margin-left: 5px;"> 
-                مقاس 20×30
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">230 ج.م</span>
-        </div>
-
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="30x40" style="margin-left: 5px;"> 
-                مقاس 30×40
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">250 ج.م</span>
-        </div>
-    </div>
-
-    <button class="add-to-cart">Add to cart</button>
-</div>
- 
- <div class="product-card">
-    <img src="frame3.jpeg" alt="برواز تالتة شهداء">
-    <h3>Legends</h3>
-    
-    <!-- خيارات المقاسات بالأسعار المحددة -->
-    <div class="sizes-container" style="margin: 12px 0; text-align: center;">
-        <p style="color: #ff4d4d; font-weight: bold; margin-bottom: 8px; font-size: 14px;">اختر المقاس:</p>
-        
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="20x30" checked style="margin-left: 5px;"> 
-                مقاس 20×30
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">230 ج.م</span>
-        </div>
-
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="30x40" style="margin-left: 5px;"> 
-                مقاس 30×40
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">250 ج.م</span>
-        </div>
-    </div>
-
-    <button class="add-to-cart">Add to cart</button>
-</div>
- 
- <div class="product-card">
-    <img src="frame4.jpeg" alt="برواز تالتة شهداء">
-    <h3>UA</h3>
-    
-    <!-- خيارات المقاسات بالأسعار المحددة -->
-    <div class="sizes-container" style="margin: 12px 0; text-align: center;">
-        <p style="color: #ff4d4d; font-weight: bold; margin-bottom: 8px; font-size: 14px;">اختر المقاس:</p>
-        
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="20x30" checked style="margin-left: 5px;"> 
-                مقاس 20×30
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">230 ج.م</span>
-        </div>
-
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="30x40" style="margin-left: 5px;"> 
-                مقاس 30×40
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">250 ج.م</span>
-        </div>
-    </div>
-
-    <button class="add-to-cart">Add to cart</button>
-</div>
- 
- <div class="product-card">
-    <img src="frame5.jpeg" alt="برواز تالتة شهداء">
-    <h3>اهلاوي</h3>
-    
-    <!-- خيارات المقاسات بالأسعار المحددة -->
-    <div class="sizes-container" style="margin: 12px 0; text-align: center;">
-        <p style="color: #ff4d4d; font-weight: bold; margin-bottom: 8px; font-size: 14px;">اختر المقاس:</p>
-        
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="20x30" checked style="margin-left: 5px;"> 
-                مقاس 20×30
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">230 ج.م</span>
-        </div>
-
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="30x40" style="margin-left: 5px;"> 
-                مقاس 30×40
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">250 ج.م</span>
-        </div>
-    </div>
-
-    <button class="add-to-cart">Add to cart</button>
-</div>
- 
- <div class="product-card">
-    <img src="frame6.jpeg" alt="برواز تالتة شهداء">
-    <h3>الكابو</h3>
-    
-    <!-- خيارات المقاسات بالأسعار المحددة -->
-    <div class="sizes-container" style="margin: 12px 0; text-align: center;">
-        <p style="color: #ff4d4d; font-weight: bold; margin-bottom: 8px; font-size: 14px;">اختر المقاس:</p>
-        
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="20x30" checked style="margin-left: 5px;"> 
-                مقاس 20×30
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">230 ج.م</span>
-        </div>
-
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="30x40" style="margin-left: 5px;"> 
-                مقاس 30×40
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">250 ج.م</span>
-        </div>
-    </div>
-
-    <button class="add-to-cart">Add to cart</button>
-</div>
- 
- 
- <div class="product-card">
-    <img src="frame7.jpeg" alt="برواز تالتة شهداء">
-    <h3>UA & UGC</h3>
-    
-    <!-- خيارات المقاسات بالأسعار المحددة -->
-    <div class="sizes-container" style="margin: 12px 0; text-align: center;">
-        <p style="color: #ff4d4d; font-weight: bold; margin-bottom: 8px; font-size: 14px;">اختر المقاس:</p>
-        
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="20x30" checked style="margin-left: 5px;"> 
-                مقاس 20×30
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">230 ج.م</span>
-        </div>
-
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="30x40" style="margin-left: 5px;"> 
-                مقاس 30×40
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">250 ج.م</span>
-        </div>
-    </div>
-
-    <button class="add-to-cart">Add to cart</button>
-</div>
- 
- <div class="product-card">
-    <img src="frame8.jpeg" alt="برواز تالتة شهداء">
-    <h3>85:45</h3>
-    
-    <!-- خيارات المقاسات بالأسعار المحددة -->
-    <div class="sizes-container" style="margin: 12px 0; text-align: center;">
-        <p style="color: #ff4d4d; font-weight: bold; margin-bottom: 8px; font-size: 14px;">اختر المقاس:</p>
-        
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="20x30" checked style="margin-left: 5px;"> 
-                مقاس 20×30
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">230 ج.م</span>
-        </div>
-
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="30x40" style="margin-left: 5px;"> 
-                مقاس 30×40
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">250 ج.م</span>
-        </div>
-    </div>
-
-    <button class="add-to-cart">Add to cart</button>
-</div>
- 
- 
- 
- <div class="product-card">
-    <img src="frame9.jpeg" alt="برواز تالتة شهداء">
-    <h3>AMR FAHMY (R)</h3>
-    
-    <!-- خيارات المقاسات بالأسعار المحددة -->
-    <div class="sizes-container" style="margin: 12px 0; text-align: center;">
-        <p style="color: #ff4d4d; font-weight: bold; margin-bottom: 8px; font-size: 14px;">اختر المقاس:</p>
-        
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="20x30" checked style="margin-left: 5px;"> 
-                مقاس 20×30
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">230 ج.م</span>
-        </div>
-
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="30x40" style="margin-left: 5px;"> 
-                مقاس 30×40
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">250 ج.م</span>
-        </div>
-    </div>
-
-    <button class="add-to-cart">Add to cart</button>
-</div>
- 
- <div class="product-card">
-    <img src="frame10.jpeg" alt="برواز تالتة شهداء">
-    <h3>AMR FAHMY (B)</h3>
-    
-    <!-- خيارات المقاسات بالأسعار المحددة -->
-    <div class="sizes-container" style="margin: 12px 0; text-align: center;">
-        <p style="color: #ff4d4d; font-weight: bold; margin-bottom: 8px; font-size: 14px;">اختر المقاس:</p>
-        
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="20x30" checked style="margin-left: 5px;"> 
-                مقاس 20×30
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">230 ج.م</span>
-        </div>
-
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="30x40" style="margin-left: 5px;"> 
-                مقاس 30×40
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">250 ج.م</span>
-        </div>
-    </div>
-
-    <button class="add-to-cart">Add to cart</button>
-</div>
- 
- <div class="product-card">
-    <img src="frame11.jpeg" alt="برواز تالتة شهداء">
-    <h3>التالتة شمال</h3>
-    
-    <!-- خيارات المقاسات بالأسعار المحددة -->
-    <div class="sizes-container" style="margin: 12px 0; text-align: center;">
-        <p style="color: #ff4d4d; font-weight: bold; margin-bottom: 8px; font-size: 14px;">اختر المقاس:</p>
-        
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="20x30" checked style="margin-left: 5px;"> 
-                مقاس 20×30
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">230 ج.م</span>
-        </div>
-
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="30x40" style="margin-left: 5px;"> 
-                مقاس 30×40
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">250 ج.م</span>
-        </div>
-    </div>
-
-    <button class="add-to-cart">Add to cart</button>
-</div>
- 
- <div class="product-card">
-    <img src="frame12.jpeg" alt="برواز تالتة شهداء">
-    <h3>NEVER FORGET</h3>
-    
-    <!-- خيارات المقاسات بالأسعار المحددة -->
-    <div class="sizes-container" style="margin: 12px 0; text-align: center;">
-        <p style="color: #ff4d4d; font-weight: bold; margin-bottom: 8px; font-size: 14px;">اختر المقاس:</p>
-        
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="20x30" checked style="margin-left: 5px;"> 
-                مقاس 20×30
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">230 ج.م</span>
-        </div>
-
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="30x40" style="margin-left: 5px;"> 
-                مقاس 30×40
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">250 ج.م</span>
-        </div>
-    </div>
-
-    <button class="add-to-cart">Add to cart</button>
-</div>
- 
- <div class="product-card">
-    <img src="frame13.jpeg" alt="برواز تالتة شهداء">
-    <h3>74</h3>
-    
-    <!-- خيارات المقاسات بالأسعار المحددة -->
-    <div class="sizes-container" style="margin: 12px 0; text-align: center;">
-        <p style="color: #ff4d4d; font-weight: bold; margin-bottom: 8px; font-size: 14px;">اختر المقاس:</p>
-        
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="20x30" checked style="margin-left: 5px;"> 
-                مقاس 20×30
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">230 ج.م</span>
-        </div>
-
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="30x40" style="margin-left: 5px;"> 
-                مقاس 30×40
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">250 ج.م</span>
-        </div>
-    </div>
-
-    <button class="add-to-cart">Add to cart</button>
-</div>
- 
- <div class="product-card">
-    <img src="frame14.jpeg" alt="برواز تالتة شهداء">
-    <h3>نادي الاهلي</h3>
-    
-    <!-- خيارات المقاسات بالأسعار المحددة -->
-    <div class="sizes-container" style="margin: 12px 0; text-align: center;">
-        <p style="color: #ff4d4d; font-weight: bold; margin-bottom: 8px; font-size: 14px;">اختر المقاس:</p>
-        
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="20x30" checked style="margin-left: 5px;"> 
-                مقاس 20×30
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">230 ج.م</span>
-        </div>
-
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="30x40" style="margin-left: 5px;"> 
-                مقاس 30×40
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">250 ج.م</span>
-        </div>
-    </div>
-
-    <button class="add-to-cart">Add to cart</button>
-</div>
- 
- <div class="product-card">
-    <img src="frame15.jpeg" alt="برواز تالتة شهداء">
-    <h3>اقتحام اهلاوي</h3>
-    
-    <!-- خيارات المقاسات بالأسعار المحددة -->
-    <div class="sizes-container" style="margin: 12px 0; text-align: center;">
-        <p style="color: #ff4d4d; font-weight: bold; margin-bottom: 8px; font-size: 14px;">اختر المقاس:</p>
-        
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="20x30" checked style="margin-left: 5px;"> 
-                مقاس 20×30
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">230 ج.م</span>
-        </div>
-
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="30x40" style="margin-left: 5px;"> 
-                مقاس 30×40
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">250 ج.م</span>
-        </div>
-    </div>
-
-    <button class="add-to-cart">Add to cart</button>
-</div>
- 
- <div class="product-card">
-    <img src="frame16.jpeg" alt="برواز تالتة شهداء">
-    <h3>الماجيكو</h3>
-    
-    <!-- خيارات المقاسات بالأسعار المحددة -->
-    <div class="sizes-container" style="margin: 12px 0; text-align: center;">
-        <p style="color: #ff4d4d; font-weight: bold; margin-bottom: 8px; font-size: 14px;">اختر المقاس:</p>
-        
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="20x30" checked style="margin-left: 5px;"> 
-                مقاس 20×30
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">230 ج.م</span>
-        </div>
-
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="30x40" style="margin-left: 5px;"> 
-                مقاس 30×40
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">250 ج.م</span>
-        </div>
-    </div>
-
-    <button class="add-to-cart">Add to cart</button>
-</div>
- 
-       <div class="product-card">
-    <img src="frame17.jpeg" alt="برواز تالتة شهداء">
-    <h3>UA07</h3>
-    
-    <!-- خيارات المقاسات بالأسعار المحددة -->
-    <div class="sizes-container" style="margin: 12px 0; text-align: center;">
-        <p style="color: #ff4d4d; font-weight: bold; margin-bottom: 8px; font-size: 14px;">اختر المقاس:</p>
-        
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="20x30" checked style="margin-left: 5px;"> 
-                مقاس 20×30
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">230 ج.م</span>
-        </div>
-
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="30x40" style="margin-left: 5px;"> 
-                مقاس 30×40
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">250 ج.م</span>
-        </div>
-    </div>
-
-    <button class="add-to-cart">Add to cart</button>
-</div>
- 
-<div class="product-card">
-    <img src="frame18.jpeg" alt="برواز تالتة شهداء">
-    <h3>ماجيكو 22</h3>
-    
-    <!-- خيارات المقاسات بالأسعار المحددة -->
-    <div class="sizes-container" style="margin: 12px 0; text-align: center;">
-        <p style="color: #ff4d4d; font-weight: bold; margin-bottom: 8px; font-size: 14px;">اختر المقاس:</p>
-        
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="20x30" checked style="margin-left: 5px;"> 
-                مقاس 20×30
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">230 ج.م</span>
-        </div>
-
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="30x40" style="margin-left: 5px;"> 
-                مقاس 30×40
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">250 ج.م</span>
-        </div>
-    </div>
-
-    <button class="add-to-cart">Add to cart</button>
-</div>
- 
-<div class="product-card">
-    <img src="frame19.jpeg" alt="برواز تالتة شهداء">
-    <h3>الاهلى 🧨</h3>
-    
-    <!-- خيارات المقاسات بالأسعار المحددة -->
-    <div class="sizes-container" style="margin: 12px 0; text-align: center;">
-        <p style="color: #ff4d4d; font-weight: bold; margin-bottom: 8px; font-size: 14px;">اختر المقاس:</p>
-        
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="20x30" checked style="margin-left: 5px;"> 
-                مقاس 20×30
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">230 ج.م</span>
-        </div>
-
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="30x40" style="margin-left: 5px;"> 
-                مقاس 30×40
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">250 ج.م</span>
-        </div>
-    </div>
-
-    <button class="add-to-cart">Add to cart</button>
-</div>
- <div class="product-card">
-    <img src="frame20.jpeg" alt="برواز تالتة شهداء">
-    <h3>نجم الجيل</h3>
-    
-    <!-- خيارات المقاسات بالأسعار المحددة -->
-    <div class="sizes-container" style="margin: 12px 0; text-align: center;">
-        <p style="color: #ff4d4d; font-weight: bold; margin-bottom: 8px; font-size: 14px;">اختر المقاس:</p>
-        
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="20x30" checked style="margin-left: 5px;"> 
-                مقاس 20×30
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">230 ج.م</span>
-        </div>
-
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="30x40" style="margin-left: 5px;"> 
-                مقاس 30×40
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">250 ج.م</span>
-        </div>
-    </div>
-
-    <button class="add-to-cart">Add to cart</button>
-</div>
- <div class="product-card">
-    <img src="frame21.jpeg" alt="برواز تالتة شهداء">
-    <h3>اهلاوى 
-NEVER FORGET</h3>
-    
-    <!-- خيارات المقاسات بالأسعار المحددة -->
-    <div class="sizes-container" style="margin: 12px 0; text-align: center;">
-        <p style="color: #ff4d4d; font-weight: bold; margin-bottom: 8px; font-size: 14px;">اختر المقاس:</p>
-        
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="20x30" checked style="margin-left: 5px;"> 
-                مقاس 20×30
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">230 ج.م</span>
-        </div>
-
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="30x40" style="margin-left: 5px;"> 
-                مقاس 30×40
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">250 ج.م</span>
-        </div>
-    </div>
-
-    <button class="add-to-cart">Add to cart</button>
-</div>
- <div class="product-card">
-    <img src="frame22.jpeg" alt="برواز تالتة شهداء">
-    <h3>اهلاوى فى المغرب 🧨</h3>
-    
-    <!-- خيارات المقاسات بالأسعار المحددة -->
-    <div class="sizes-container" style="margin: 12px 0; text-align: center;">
-        <p style="color: #ff4d4d; font-weight: bold; margin-bottom: 8px; font-size: 14px;">اختر المقاس:</p>
-        
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="20x30" checked style="margin-left: 5px;"> 
-                مقاس 20×30
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">230 ج.م</span>
-        </div>
-
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="30x40" style="margin-left: 5px;"> 
-                مقاس 30×40
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">250 ج.م</span>
-        </div>
-    </div>
-
-    <button class="add-to-cart">Add to cart</button>
-</div>
- <div class="product-card">
-    <img src="frame23.jpeg" alt="برواز تالتة شهداء">
-    <h3>معلول</h3>
-    
-    <!-- خيارات المقاسات بالأسعار المحددة -->
-    <div class="sizes-container" style="margin: 12px 0; text-align: center;">
-        <p style="color: #ff4d4d; font-weight: bold; margin-bottom: 8px; font-size: 14px;">اختر المقاس:</p>
-        
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="20x30" checked style="margin-left: 5px;"> 
-                مقاس 20×30
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">230 ج.م</span>
-        </div>
-
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="30x40" style="margin-left: 5px;"> 
-                مقاس 30×40
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">250 ج.م</span>
-        </div>
-    </div>
-
-    <button class="add-to-cart">Add to cart</button>
-</div>
- <div class="product-card">
-    <img src="frame24.jpeg" alt="برواز تالتة شهداء">
-    <h3>هي دي حياتنا</h3>
-    
-    <!-- خيارات المقاسات بالأسعار المحددة -->
-    <div class="sizes-container" style="margin: 12px 0; text-align: center;">
-        <p style="color: #ff4d4d; font-weight: bold; margin-bottom: 8px; font-size: 14px;">اختر المقاس:</p>
-        
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="20x30" checked style="margin-left: 5px;"> 
-                مقاس 20×30
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">230 ج.م</span>
-        </div>
-
-        <div class="size-option" style="background: #252525; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center;">
-            <label style="color: #fff; font-size: 13px; cursor: pointer;">
-                <input type="radio" name="size-group-1" value="30x40" style="margin-left: 5px;"> 
-                مقاس 30×40
-            </label>
-            <span class="price" style="color: #4cd137; font-weight: bold; font-size: 13px;">250 ج.م</span>
-        </div>
-      <button class="add-to-cart">Add to cart</button>      
-        </div>
-
-
-       
-
+        <div class="info-box">
+            <h3>لا توجد عروض متاحة حالياً</h3>
+            <p style="color: #bdbdbd; margin-top: 8px;">تابعنا، العروض هتنزل قريب.</p>
         </div>
     </section>
 
+   
+
     <!-- الفوتر (Footer) -->
-    <footer id="contact">
-        <p>By Youssef Alaa </p>
-        <p>للتواصل 01153752415 </p>
-    </footer>
+  <footer>
+    <p>By Youssef Alaa</p>
+    <p>للتواصل 01153752415</p>
+
+    <div class="social-links">
+        <a href="https://www.facebook.com/share/1Kmv7LBBUC/" target="_blank" rel="noopener" class="social-btn social-fb" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.3v2.4H7.5v3.2h2.7V22h3.3z"/>
+            </svg>
+            <span>Facebook</span>
+        </a>
+
+        <a href="https://www.tiktok.com/@talta.shohada.sto?_r=1&_t=ZS-9Cfoj7mHHb2" target="_blank" rel="noopener" class="social-btn social-tt" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19.6 6.2a4.4 4.4 0 0 1-2.7-1.6 4.4 4.4 0 0 1-1-2.6h-3.1v13.2a2.6 2.6 0 1 1-2.6-2.6c.3 0 .6 0 .9.1V9.5a5.8 5.8 0 0 0-.9-.1A5.7 5.7 0 1 0 15.9 15V8.9a7.5 7.5 0 0 0 4.4 1.4V7.2c-.3 0-.5-.4-.7-1z"/>
+            </svg>
+            <span>TikTok</span>
+        </a>
+
+        <a href="https://wa.me/201039574101" target="_blank" rel="noopener" class="social-btn social-wa" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.3c-.2.7-1.4 1.3-1.9 1.4-.5.1-1.1.2-3.5-.8-2.9-1.2-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.3.6.9 2.2 1 2.4.1.2.1.4 0 .6-.1.2-.2.4-.3.5-.2.2-.3.3-.5.5-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.9 2.1 1 .3.2.5.2.6.4.1.1.1.8-.1 1.5z"/>
+            </svg>
+            <span>WhatsApp</span>
+        </a>
+    </div>
+</footer>
+
+
 
     <!-- نافذة السلة المنبثقة -->
     <div id="cart-modal" class="modal">
@@ -941,12 +738,89 @@ NEVER FORGET</h3>
         const closeBtn = document.querySelector('.close-btn');
         const cartItemsList = document.getElementById('cart-items');
         const cartCountSpan = document.getElementById('cart-count');
+        const floatingBackBtn = document.getElementById('floating-back-btn');
 
         let cart = [];
+        let currentPanelId = 'page-home';
 
         openCartBtn.addEventListener('click', () => { cartModal.style.display = 'flex'; });
         closeBtn.addEventListener('click', () => { cartModal.style.display = 'none'; });
         window.addEventListener('click', (e) => { if (e.target === cartModal) cartModal.style.display = 'none'; });
+
+        const allPanels = [
+            'page-home',
+            'page-products',
+            'new-collection-section',
+            'caps-section',
+            'page-offers'
+        ];
+
+        const productDetailPanels = [
+            'new-collection-section',
+            'caps-section'
+            
+        ];
+
+       function updateFloatingBackVisibility() {
+    if (!floatingBackBtn) return;
+    floatingBackBtn.style.display = productDetailPanels.includes(currentPanelId) ? 'inline-flex' : 'none';
+}
+
+function handleFloatingBack() {
+    showPage('products');
+}
+
+
+        function setActiveNav(navKey) {
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active-nav'));
+            const el = document.getElementById('nav-' + navKey);
+            if (el) el.classList.add('active-nav');
+        }
+
+        function showPage(pageName, event) {
+            if (event) event.preventDefault();
+            allPanels.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = 'none';
+            });
+
+            if (pageName === 'home') {
+                currentPanelId = 'page-home';
+                document.getElementById('page-home').style.display = 'block';
+                setActiveNav('home');
+            } else if (pageName === 'products') {
+                currentPanelId = 'page-products';
+                document.getElementById('page-products').style.display = 'block';
+                setActiveNav('products');
+            } else if (pageName === 'offers') {
+                currentPanelId = 'page-offers';
+                document.getElementById('page-offers').style.display = 'block';
+                setActiveNav('offers');
+            }
+            updateFloatingBackVisibility();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openProductsView(event) {
+            showPage('products', event);
+        }
+
+        function openNewCollectionView(event) {
+            showProductSection('new-collection-section', event);
+        }
+
+        function showProductSection(sectionId, event) {
+            if (event) event.preventDefault();
+            allPanels.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = 'none';
+            });
+            currentPanelId = sectionId;
+            document.getElementById(sectionId).style.display = 'block';
+            setActiveNav('products');
+            updateFloatingBackVisibility();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
 
         // إضافة المنتجات للسلة
         const addToCartButtons = document.querySelectorAll('.add-to-cart');
@@ -996,7 +870,6 @@ NEVER FORGET</h3>
                 productsTotal += itemTotal;
 
                 const cartItemDiv = document.createElement('div');
-                // تصميم فخم وحديث لعنصر السلة مع أزرار زيادة ونقصان متناسقة
                 cartItemDiv.style.cssText = "display: flex; justify-content: space-between; align-items: center; background: #222222; padding: 10px 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #333; color: #fff;";
 
                 cartItemDiv.innerHTML = `
@@ -1208,45 +1081,6 @@ NEVER FORGET</h3>
             let phoneNum = "201039574101"; 
             window.open(`https://wa.me/${phoneNum}?text=${message}`, '_blank');
         }
-
-        function showSection(sectionId) {
-            document.getElementById('categories-home').style.display = 'none';
-            document.getElementById('caps-section').style.display = 'none';
-            document.getElementById('frames-section').style.display = 'none';
-            document.getElementById(sectionId).style.display = 'block';
-            window.scrollTo({ top: 500, behavior: 'smooth' });
-        }
-
-        function showMainCategories() {
-            document.getElementById('caps-section').style.display = 'none';
-            document.getElementById('frames-section').style.display = 'none';
-            document.getElementById('categories-home').style.display = 'block';
-            window.scrollTo({ top: 500, behavior: 'smooth' });
-        }
     </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
