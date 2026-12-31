@@ -8,17 +8,16 @@ body {
     direction: rtl;
 }
 
-/* شريط التنقل العلوي (Navbar) عشان يترتب بشكل شيك أفقياً */
+/* شريط التنقل العلوي (Navbar) */
 nav {
     background-color: #1a1a1a;
     padding: 15px 30px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-     border-bottom: 2px solid #a6192e;
-     direction:ltr; 
+    border-bottom: 2px solid #a6192e;
+    direction: ltr;
 }
-
 
 nav .logo {
     font-size: 1.5rem;
@@ -42,20 +41,19 @@ nav ul li a {
 }
 
 nav ul li a:hover {
-    color: #a6192e; /* لون أحمر أهلي لما تقف بالماوس على اللينك */
+    color: #a6192e;
 }
 
 /* الهيدر أو البانر الرئيسي */
 .hero {
     width: 100%;
-    height: 400px; /* تحديد ارتفاع مناسب للبانر عشان الصورة تبان بالكامل */
+    height: 450px;
     background-image: url('Background.jpeg');
-    background-size: contain;       /* بيخلي الصورة تظهر كاملة بكل تفاصيلها */
-    background-repeat: no-repeat;   /* بيمنع تكرار الصورة */
-    background-position: center;    /* بيفوكس الصورة في النص بالضبط */
-    background-color: #121212;      /* لون خلفية يملي أي مساحة فاضية على الجنبين */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: #121212;
 }
-
 
 .hero h1 {
     font-size: 2.5rem;
@@ -70,23 +68,23 @@ nav ul li a:hover {
     margin-top: 30px;
 }
 
-/* تنسيق كروت المنتجات */
+/* تنسيق شبكة وكروت المنتجات */
 .product-grid {
     display: flex;
     justify-content: center;
     gap: 20px;
-    flex-wrap: wrap; /* دي اللي بتخلي المنتجات تتفرد جنب بعض وما تنزلش تحت بعض بالطول */
+    flex-wrap: wrap;
     max-width: 1200px;
-    margin: 0 auto;
+    margin: 30px auto;
 }
 
 .product-card {
-    background: #1e1e1e;
+    background-color: #1e1e1e;
     color: #ffffff;
     border: 2px solid #333333;
     border-radius: 12px;
-    padding: 20px;
-    width: 230px;
+    padding: 15px;
+    width: 250px;
     text-align: center;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
     transition: transform 0.3s ease, border-color 0.3s;
@@ -104,16 +102,14 @@ nav ul li a:hover {
     border-radius: 8px;
 }
 
-/* لون السعر */
 .price {
     color: #e0e0e0;
     font-weight: bold;
 }
 
-/* زرار أضف للسلة */
 .product-card button {
     background-color: #a6192e;
-    color: white;
+    color: #ffffff;
     border: none;
     padding: 10px 15px;
     border-radius: 6px;
@@ -136,19 +132,20 @@ footer {
     border-top: 1px solid #333333;
     margin-top: 30px;
 }
+
 /* زرار السلة العائم في الزاوية الشمال تحت */
 .floating-cart {
-    position: fixed;              /* عشان تفضل ثابتة مكانها وانت نازل طالع في الصفحة */
-    bottom: 25px;                 /* مسافة من تحت الشاشة */
-    left: 25px;                   /* مسافة من الشمال */
-    background-color: #a6192e;    /* لون أحمر أهلاوي فخم */
-    color: #ffffff;               /* لون الأيقونة والرقم أبيض */
+    
+    bottom: 22px;
+    left: 22px;
+    background-color: #a6192e;
+    color: #ffffff;
     padding: 12px 20px;
-    border-radius: 50px;          /* شكل دايماوي شيك (بيل شكل كبسولة) */
+    border-radius: 50px;
     font-size: 1.2rem;
     font-weight: bold;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); /* ظل عالي عشان تبرز فوق الخلفية */
-    z-index: 1000;                /* عشان تفضل ظاهرة فوق أي حاجة في الصفحة وماتختفيش */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -156,15 +153,14 @@ footer {
     transition: transform 0.2s ease, background-color 0.2s;
 }
 
-/* حركة خفيفة لما الماوس يجي عليها */
 .floating-cart:hover {
-    transform: scale(1.08);       /* تكبر سيكا بشكل جذاب */
-    background-color: #801323;    /* درجة أحمر أغمق شوية */
+    transform: scale(1.08);
+    background-color: #801323;
 }
-/* الإطار الأساسي اللي بيسنتر السلة في نص الشاشة بالظبط */
+
+/* نافذة السلة المنبثقة */
 .modal {
-    display: none; 
-    position: fixed;
+    
     z-index: 2000;
     left: 0;
     top: 0;
@@ -174,12 +170,13 @@ footer {
     justify-content: center;
     align-items: center;
 }
+
 .modal-content {
     background: linear-gradient(145deg, #181818, #111111);
     color: #ffffff;
     padding: 30px 20px;
     border-radius: 16px;
-    border: 2px solid #a6192e; /* إطار أحمر أهلاوي فخم */
+    border: 2px solid #a6192e;
     width: 90%;
     max-width: 420px;
     text-align: center;
@@ -187,7 +184,6 @@ footer {
     box-shadow: 0 10px 35px rgba(0, 0, 0, 0.7), 0 0 15px rgba(166, 25, 46, 0.3);
 }
 
-/* زرار الإغلاق (علامة X) في مكانه الصح فوق ع الشمال */
 .close-btn {
     position: absolute;
     top: 15px;
@@ -204,7 +200,6 @@ footer {
     transform: scale(1.1);
 }
 
-/* قائمة المنتجات بتصميم شيك ومريح للعين */
 #cart-items {
     list-style: none;
     padding: 0;
@@ -222,7 +217,7 @@ footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-right: 4px solid #a6192e; /* خط أحمر أهلاوي على اليمين */
+    border-right: 4px solid #a6192e;
     font-size: 0.95rem;
     transition: background 0.2s;
 }
@@ -231,17 +226,18 @@ footer {
     background-color: rgba(255, 255, 255, 0.08);
 }
 
-/* ستايل شريط التمرير (Scrollbar) جوه السلة عشان يبقى شكله ناعم */
 #cart-items::-webkit-scrollbar {
     width: 6px;
 }
+
 #cart-items::-webkit-scrollbar-thumb {
     background-color: #a6192e;
     border-radius: 10px;
 }
-/* زرار إتمام الطلب عبر واتساب بتصميم فخم ومتحرك */
+
+/* زرار إتمام الطلب عبر واتساب */
 #checkout-btn {
-    background: linear-gradient(135deg, #25D366, #128C7E); /* تدريج أخضر واتسابي ممتاز */
+    background: linear-gradient(135deg, #25D366, #128C7E);
     color: #ffffff;
     border: none;
     padding: 14px 20px;
@@ -256,7 +252,7 @@ footer {
 
 #checkout-btn:hover {
     background: linear-gradient(135deg, #2beb75, #159e8e);
-    transform: translateY(-2px); /* بطلع لفوق حركة خفيفة وهو رايح عليه الماوس */
+    transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
 }
 
@@ -264,28 +260,16 @@ footer {
     transform: translateY(0);
 }
 
-/* تظبيط البانر بتاخد مساحتها الطبيعية للصورة بس */
-.hero {
-    width: 100%;
-    height: 450px;
-    background-image: url('Background.jpeg');
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-color: #121212;
-}
-
-/* حاوية الزرار عشان تكون تحته بمسافة مريحة وفي المنتصف */
+/* حاوية زرار Buy Now */
 .shop-btn-container {
     text-align: center;
-    background-color: #121212; /* نفس لون خلفية الموقع عشان يب8و حتة واحدة */
-    padding: 20px 0; /* مسافة فوق وتحت الزرار */
+    background-color: #121212;
+    padding: 20px 0;
 }
 
-/* شكل زرار Buy Now الاحترافي */
 .btn-shop {
     display: inline-block;
-    background-color: #a6192e; /* أحمر الأهلي */
+    background-color: #a6192e;
     color: #ffffff;
     padding: 12px 40px;
     font-size: 18px;
@@ -301,7 +285,7 @@ footer {
     transform: scale(1.05);
 }
 
-/* تنسيق شبكة مربعات الأقسام الرئيسية */
+/* مربعات الأقسام الرئيسية */
 .category-boxes-grid {
     display: flex;
     justify-content: center;
@@ -311,7 +295,6 @@ footer {
     max-width: 1000px;
 }
 
-/* شكل المربع الواحد */
 .category-box {
     position: relative;
     width: 420px;
@@ -319,12 +302,11 @@ footer {
     border-radius: 15px;
     overflow: hidden;
     text-decoration: none;
-    border: 3px solid #a6192e; /* إطار بأحمر الأهلي الفخم */
+    border: 3px solid #a6192e;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* صورة المربع */
 .category-box img {
     width: 100%;
     height: 100%;
@@ -332,11 +314,6 @@ footer {
     transition: transform 0.5s ease;
 }
 
-
-
-
-
-/* طبقة تغميق خفيفة تحت الكتابة عشان تظهر بوضوح */
 .category-overlay {
     position: absolute;
     bottom: 0;
@@ -350,7 +327,6 @@ footer {
     padding-bottom: 25px;
 }
 
-/* تنسيق اسم القسم جوه المربع */
 .category-overlay h3 {
     color: #ffffff;
     font-size: 24px;
@@ -358,7 +334,6 @@ footer {
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
 }
 
-/* تأثير التكبير لما تقف بالماوس على المربع */
 .category-box:hover {
     transform: translateY(-8px);
     box-shadow: 0 12px 30px rgba(166, 25, 46, 0.5);
@@ -368,15 +343,7 @@ footer {
     transform: scale(1.1);
 }
 
-
-
-
-
-
-
-
-
-/* تنسيق رؤوس الأقسام وزرار الرجوع */
+/* رؤوس الأقسام وزرار الرجوع */
 .product-section {
     padding: 40px 20px;
     background-color: #121212;
@@ -389,7 +356,10 @@ footer {
     align-items: center;
     max-width: 1100px;
     margin: 0 auto 30px auto;
-    padding: 0 20px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: rgba(18, 18, 18, 0.9);
+    border: 1px solid rgba(166, 25, 46, 0.45);
 }
 
 .section-header h2 {
@@ -397,6 +367,7 @@ footer {
     font-size: 28px;
     border-right: 4px solid #a6192e;
     padding-right: 12px;
+    margin: 0;
 }
 
 .back-btn {
@@ -415,26 +386,124 @@ footer {
     transform: scale(1.05);
 }
 
-
-
-
-
-
-/* تنسيق شبكة المنتجات للبراويز والكابات عشان يبقوا جنب بعض */
-.product-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
-    max-width: 1200px;
-    margin: 30px auto;
+/* تثبيت السلة وزرار Back العائم في أسفل الشاشة */
+#open-cart,
+#open-cart.floating-cart,
+header #open-cart.floating-cart {
+   
+    top: auto !important;
+    right: auto !important;
+    bottom: 22px !important;
+    left: 22px !important;
+    z-index: 2147483647 !important;
+    margin: 0 !important;
+    transform: none !important;
 }
 
-.product-card {
-    width: 250px;
-    background-color: #1e1e1e;
-    border-radius: 12px;
-    padding: 15px;
-    text-align: center;
-    border: 2px solid #333;
+#floating-back-btn,
+button#floating-back-btn.back-btn {
+   
+    top: auto !important;
+    left: auto !important;
+    bottom: 22px !important;
+    right: 22px !important;
+    z-index: 2147483646 !important;
+    margin: 0 !important;
+    transform: none !important;
+}
+
+@media (max-width: 600px) {
+    .section-header {
+        padding: 8px 12px;
+    }
+
+    #open-cart,
+    #open-cart.floating-cart,
+    header #open-cart.floating-cart {
+        bottom: 16px !important;
+        left: 16px !important;
+    }
+
+    
+}
+
+#cart-modal.modal {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 2147483647 !important;
+    background-color: rgba(0, 0, 0, 0.82) !important;
+    display: none;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 16px !important;
+    box-sizing: border-box !important;
+}
+
+#cart-modal .modal-content {
+    position: relative !important;
+    inset: auto !important;
+    margin: auto !important;
+    width: 100% !important;
+    max-width: 430px !important;
+    max-height: 88vh !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+}
+
+#cart-modal input,
+#cart-modal select {
+    box-sizing: border-box !important;
+}
+.social-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+}
+
+.social-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.92rem;
+    background: #1b1b1b;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.social-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
+.social-btn:hover {
+    transform: translateY(-2px);
+}
+
+.social-fb:hover {
+    background: #1877f2;
+    border-color: #1877f2;
+}
+
+.social-tt:hover {
+    background: #242424;
+    border-color: #ff0050;
+    box-shadow: 0 6px 18px rgba(255, 0, 80, 0.28);
+}
+
+.social-wa:hover {
+    background: #1fa855;
+    border-color: #1fa855;
 }
